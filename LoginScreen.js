@@ -11,14 +11,12 @@ const LoginScreen = ({ navigation }) => {
   const [password, setPassword] = useState('');
 
   const handleLogin = () => {
-    // Check if fields are empty
-    if (!username.trim() || !password.trim()) {
-      Alert.alert('Hold on', 'Please fill in both fields.');
-      return;
+    // This now allows ANY username/password as long as they aren't empty
+    if (username.trim() !== '' && password.trim() !== '') {
+      navigation.navigate('Profile', { userName: username });
+    } else {
+      Alert.alert('Error', 'Please enter a username and password');
     }
-
-    // Navigate to Profile and pass the username
-    navigation.navigate('Profile', { userName: username });
   };
 
   return (
